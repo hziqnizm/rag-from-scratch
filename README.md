@@ -112,12 +112,6 @@ uv run --extra langchain python evaluate.py with_langchain --runs 3
 - **Simple chunking.** Splitting on blank lines suits this handbook. Long paragraphs, tables and PDFs need a different strategy.
 - **Full rebuild.** Each ingest embeds every document again. A larger collection should update only what changed.
 
-## Roadmap
-
-- [x] From-scratch pipeline on pgvector
-- [x] The same pipeline in LangChain, scored with the same questions
-- [ ] Hybrid search (keyword and vector) and reranking
-
 ## Project structure
 
 ```
