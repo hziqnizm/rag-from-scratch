@@ -19,9 +19,9 @@ This repository builds the same pipeline twice: once with plain Python, SQL and 
 
 ## How it works
 
-![The handbook is split into 13 chunks, each chunk becomes 768 numbers, the question becomes numbers too, the three closest chunks are found and the model answers from them](docs/images/how-it-works.gif)
+![A handbook is cut into 13 chunks, each chunk becomes a pattern of 768 numbers, a question about a kitten lands closest to the chunk about cats, and the model answers from the three closest chunks](docs/images/how-it-works.gif)
 
-<p align="center"><sub>The text, distances and vector values come from this pipeline. <a href="docs/images/how-it-works.mp4">Watch it in 1080p</a>.</sub></p>
+<p align="center"><sub>The question, answer, distances and vector values are real. The length of each line is the cosine distance; its direction has no meaning. <a href="docs/images/how-it-works.mp4">Watch it in 1080p</a>.</sub></p>
 
 The links go to the from-scratch version.
 
