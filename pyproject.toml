@@ -6,11 +6,22 @@ license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "numpy",
-    # langchain-postgres 0.0.19 (second pipeline) requires pgvector<0.4.
+    # langchain-postgres 0.0.19 requires pgvector<0.4.
     "pgvector<0.4",
     "psycopg[binary]",
     "python-dotenv",
     "requests",
+]
+
+[project.optional-dependencies]
+# Only the LangChain pipeline needs these.
+langchain = [
+    "asyncpg",
+    "langchain-core",
+    "langchain-ollama",
+    "langchain-postgres",
+    "langchain-text-splitters",
+    "sqlalchemy",
 ]
 
 [tool.uv]
