@@ -19,18 +19,7 @@ This repository builds that pipeline with plain Python, SQL and HTTP calls, so e
 
 ## How it works
 
-```mermaid
-flowchart TB
-    subgraph Ingest["Ingest: once, or when a document changes"]
-        direction LR
-        A[handbook.md] --> B[Split into<br>chunks] --> C[Embed<br>each chunk] --> D[(pgvector)]
-    end
-    subgraph Ask["Ask: for every question"]
-        direction LR
-        E[Question] --> F[Embed the<br>question] --> G[Find 3 closest<br>chunks] --> H[Build the<br>prompt] --> I[Model<br>answers]
-    end
-    Ingest -- stored vectors --> Ask
-```
+![Ingest: read the document, split it into chunks, embed each chunk and store them in pgvector. Ask: embed the question, find the three closest chunks by cosine distance, build the prompt and answer.](docs/images/pipeline.png)
 
 | Step | What happens | Code |
 |---|---|---|
