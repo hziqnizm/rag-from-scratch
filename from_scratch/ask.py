@@ -5,18 +5,13 @@ Run the ingest step first, then ask questions in the terminal:
     uv run python -m from_scratch.ask
 """
 
-from typing import NamedTuple
-
 import psycopg
 from pgvector.psycopg import register_vector
 
 import config
+import terminal
 from from_scratch.ollama_client import ask_llm, embed
-
-
-class Match(NamedTuple):
-    content: str
-    distance: float
+from terminal import Match
 
 
 def retrieve(question: str, k: int = config.TOP_K) -> list[Match]:
@@ -49,18 +44,8 @@ def answer(question: str) -> tuple[str, list[Match]]:
     return ask_llm(build_prompt(question, matches)), matches
 
 
-def main() -> None:
-    print("Ask about Malam Cafe. Press Enter on an empty line to quit.\n")
-    while question := input("Ask: ").strip():
-        try:
-            reply, matches = answer(question)
-        except psycopg.errors.UndefinedTable:
-            raise SystemExit("No chunks found. Run: uv run python -m from_scratch.ingest")
-        print("\nRetrieved chunks (cosine distance, lower is closer):")
-        for match in matches:
-            print(f"  {match.distance:.3f}  {match.content[:80]}...")
-        print(f"\nAnswer: {reply}\n")
-
-
 if __name__ == "__main__":
-    main()
+    try:
+        terminal.run(answer)
+    except psycopg.errors.UndefinedTable:
+        raise SystemExit("No chunks found. Run: uv run python -m from_scratch.ingest")
