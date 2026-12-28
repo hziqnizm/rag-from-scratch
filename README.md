@@ -11,7 +11,7 @@
 
 Ask a language model about a private document and it either refuses or guesses. Retrieval-augmented generation (RAG) fixes that: find the relevant passages first, then let the model answer from them.
 
-This repository builds that pipeline with plain Python, SQL and HTTP calls, so every step is visible. It runs on your own machine, with no API key and no cost per question. The example document is an employee handbook for Malam Cafe, a fictional late-night coffee shop in Malaysia.
+This repository builds the same pipeline twice: once with plain Python, SQL and HTTP calls, so every step is visible, and once with LangChain, to see what a framework changes. Both run on your own machine, with no API key and no cost per question. The example document is an employee handbook for Malam Cafe, a fictional late-night coffee shop in Malaysia.
 
 ![Three questions answered in the terminal, with the retrieved chunks shown before each answer](docs/images/demo.gif)
 
@@ -22,6 +22,8 @@ This repository builds that pipeline with plain Python, SQL and HTTP calls, so e
 ![The handbook is split into 13 chunks, each chunk becomes 768 numbers, the question becomes numbers too, the three closest chunks are found and the model answers from them](docs/images/how-it-works.gif)
 
 <p align="center"><sub>The text, distances and vector values come from this pipeline. <a href="docs/images/how-it-works.mp4">Watch it in 1080p</a>.</sub></p>
+
+The links go to the from-scratch version.
 
 | Step | What happens | Code |
 |---|---|---|
@@ -67,18 +69,32 @@ uv run python -m from_scratch.ask
 
 To use your own documents, put Markdown files in `data/` and run the ingest step again.
 
+**Optional: run the LangChain version**
+
+Its packages are a separate extra, and it stores its chunks in its own table.
+
+```bash
+uv run --extra langchain python -m with_langchain.ingest
+uv run --extra langchain python -m with_langchain.ask
+```
+
 ## Results
 
 `evaluate.py` asks 12 fixed questions. Ten have an answer in the handbook and two do not. Most are worded differently from the handbook, for example "vacation days" instead of "annual leave", so matching keywords is not enough.
 
 | Measure | From scratch | LangChain |
 |---|---|---|
-| Right chunk in the top 3 | 10 / 10 | planned |
-| Correct answers | 11 / 12 | planned |
-| Unanswerable questions declined | 2 / 2 | planned |
-| Median time per question | 1.1 to 1.5 s | planned |
+| Right chunk in the top 3 | 10 / 10 | 10 / 10 |
+| Correct answers | 11 / 12 | 11 / 12 |
+| Unanswerable questions declined | 2 / 2 | 2 / 2 |
+| Median time per question | 1.1 to 1.4 s | 1.0 to 1.2 s |
+| Program start-up | 0.8 s | 4.5 s |
+| Lines of code | 99 | 69 |
+| Installed packages | 12 | 47 |
 
-The scores were the same in all three runs. Tested on a laptop with a Ryzen 7 5800H, an RTX 3050 (4 GB) and 8 GB of RAM. The first question takes longer, about 20 seconds here, because the models have to load.
+**The framework saves code, not mistakes.** Both versions gave identical replies to all 12 questions, because the models, prompt and chunks are the same. LangChain needs about 30% less code, but it installs four times as many packages and starts more slowly. [From scratch or LangChain?](docs/from-scratch-vs-langchain.md) compares the code step by step.
+
+The scores were the same in all three runs, with no tuning after the first result. Tested on a laptop with a Ryzen 7 5800H, an RTX 3050 (4 GB) and 8 GB of RAM. The first question takes longer, about 20 seconds here, because the models have to load.
 
 **The one failure is worth studying.** "How late can I get a coffee on a Saturday night?" gets "I don't know", although the opening hours were retrieved. They ranked third, behind the live music chunk and the cafe introduction. Given the opening hours alone, the same model answers 2am correctly. Retrieval found the answer, but the other chunks distracted a small model, which is the problem reranking is meant to solve.
 
@@ -86,6 +102,7 @@ Run it yourself:
 
 ```bash
 uv run python evaluate.py from_scratch --runs 3
+uv run --extra langchain python evaluate.py with_langchain --runs 3
 ```
 
 ## Limitations
@@ -98,13 +115,13 @@ uv run python evaluate.py from_scratch --runs 3
 ## Roadmap
 
 - [x] From-scratch pipeline on pgvector
-- [ ] The same pipeline in LangChain, scored with the same questions
+- [x] The same pipeline in LangChain, scored with the same questions
 - [ ] Hybrid search (keyword and vector) and reranking
 
 ## Project structure
 
 ```
-├── config.py             Settings, prompt and top-k, shared by all pipelines
+├── config.py             Settings, prompt and top-k, shared by both pipelines
 ├── data/
 │   ├── handbook.md       The example document
 │   └── questions.json    Test questions with expected facts
@@ -112,8 +129,13 @@ uv run python evaluate.py from_scratch --runs 3
 │   ├── ollama_client.py  Embedding and chat calls
 │   ├── ingest.py         Chunk, embed, store
 │   └── ask.py            Retrieve, build the prompt, answer
+├── with_langchain/
+│   ├── store.py          Embeddings and vector store
+│   ├── ingest.py         Chunk, embed, store
+│   └── ask.py            Retrieve, then run the chain
+├── terminal.py           The question loop, shared by both pipelines
 ├── evaluate.py           Scores a pipeline on the test questions
-├── docs/how-it-works.md  The concepts, step by step
+├── docs/                 The concepts, and the comparison
 └── docker-compose.yml    PostgreSQL with pgvector
 ```
 
