@@ -2,6 +2,8 @@
 
 This page explains the ideas behind each step of the from-scratch pipeline. The [README](../README.md) covers setup and results.
 
+![Ingest: read the document, split it into chunks, embed each chunk and store them in pgvector. Ask: embed the question, find the three closest chunks by cosine distance, build the prompt and answer.](images/pipeline.png)
+
 - [Why RAG](#why-rag)
 - [1. Chunking](#1-chunking)
 - [2. Embedding](#2-embedding)

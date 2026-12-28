@@ -19,7 +19,9 @@ This repository builds that pipeline with plain Python, SQL and HTTP calls, so e
 
 ## How it works
 
-![Ingest: read the document, split it into chunks, embed each chunk and store them in pgvector. Ask: embed the question, find the three closest chunks by cosine distance, build the prompt and answer.](docs/images/pipeline.png)
+![The handbook is split into 13 chunks, each chunk becomes 768 numbers, the question becomes numbers too, the three closest chunks are found and the model answers from them](docs/images/how-it-works.gif)
+
+<p align="center"><sub>The text, distances and vector values come from this pipeline. <a href="docs/images/how-it-works.mp4">Watch it in 1080p</a>.</sub></p>
 
 | Step | What happens | Code |
 |---|---|---|
