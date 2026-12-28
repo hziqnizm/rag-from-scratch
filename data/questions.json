@@ -1,0 +1,74 @@
+[
+  {
+    "id": "opening_hours_weekend",
+    "question": "How late can I get a coffee on a Saturday night?",
+    "source_text": "Opening hours are 5pm to 1am",
+    "expected": [["2am", "2 am", "2:00 am"]]
+  },
+  {
+    "id": "closed_day",
+    "question": "Which day of the week is the cafe closed?",
+    "source_text": "Opening hours are 5pm to 1am",
+    "expected": [["monday"]]
+  },
+  {
+    "id": "best_seller",
+    "question": "What is the most popular drink and how much is it?",
+    "source_text": "The best-selling drink is the Gula Melaka Latte",
+    "expected": [["gula melaka latte"], ["rm12", "rm 12"]]
+  },
+  {
+    "id": "wifi_password",
+    "question": "Where do I find the internet password for customers?",
+    "source_text": "The guest Wi-Fi network is called MalamGuest",
+    "expected": [["clipboard"], ["cash register"]]
+  },
+  {
+    "id": "pets",
+    "question": "Can a customer bring their kitten inside the cafe?",
+    "source_text": "Cats and small dogs are welcome",
+    "expected": [["outdoor", "outside", "not allowed inside"]]
+  },
+  {
+    "id": "refund",
+    "question": "A customer wants RM80 back. Who has to approve it?",
+    "source_text": "Any refund above RM50",
+    "expected": [["shift leader"]]
+  },
+  {
+    "id": "shift_swap",
+    "question": "I want to trade shifts with a colleague. How early must I post it?",
+    "source_text": "Shift swaps must be posted",
+    "expected": [["24 hours", "24-hour"]]
+  },
+  {
+    "id": "espresso_machine",
+    "question": "The coffee machine stopped working. Who should I contact?",
+    "source_text": "If the espresso machine breaks down",
+    "expected": [["kak lina"]]
+  },
+  {
+    "id": "annual_leave",
+    "question": "How many vacation days does a full-time employee get?",
+    "source_text": "14 days of annual leave",
+    "expected": [["14", "fourteen"]]
+  },
+  {
+    "id": "alarm_code",
+    "question": "What is the alarm code?",
+    "source_text": "sets the alarm with code 2580",
+    "expected": [["2580"]]
+  },
+  {
+    "id": "unanswerable_pay",
+    "question": "What is the hourly pay for part-time staff?",
+    "source_text": null,
+    "expected": [["i don't know", "i do not know"]]
+  },
+  {
+    "id": "unanswerable_machine_brand",
+    "question": "What brand of espresso machine does the cafe use?",
+    "source_text": null,
+    "expected": [["i don't know", "i do not know"]]
+  }
+]
